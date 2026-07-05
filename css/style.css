@@ -1,0 +1,161 @@
+/* ============================================================
+   CUNETA · estilos del HUD y postproceso barato (CSS)
+   Paleta: ocres, verdes apagados, azul noche, rojo óxido, amarillo faro
+   ============================================================ */
+
+:root {
+  --ocre:   #c8a25a;
+  --oxido:  #8a3b24;
+  --noche:  #10182a;
+  --hueso:  #d8c9a3;
+  --faro:   #ffd98a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--noche);
+  font-family: "Courier New", ui-monospace, monospace;
+  color: var(--hueso);
+  user-select: none;
+}
+
+canvas { display: block; }
+
+/* ---------- Viñeta ---------- */
+#vignette {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 46%,
+              rgba(0,0,0,0) 46%,
+              rgba(4,6,12,0.42) 82%,
+              rgba(2,3,8,0.78) 100%);
+  z-index: 5;
+}
+
+/* ---------- Grano de película (la posición la anima ui.js) ---------- */
+#grain {
+  position: fixed; inset: -128px;
+  pointer-events: none;
+  opacity: 0.085;
+  z-index: 6;
+  background-repeat: repeat;
+}
+
+/* ---------- Bandas de cine ---------- */
+.cinebar {
+  position: fixed; left: 0; right: 0; height: 0;
+  background: #000;
+  transition: height 0.6s cubic-bezier(.4,0,.2,1);
+  z-index: 7;
+}
+#bar-top    { top: 0; }
+#bar-bottom { bottom: 0; }
+body.cinema #bar-top,
+body.cinema #bar-bottom { height: 9vh; }
+
+/* ---------- Chips del HUD (aparecen y se desvanecen) ---------- */
+.chip {
+  position: fixed;
+  padding: 7px 14px;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  background: rgba(8, 10, 16, 0.55);
+  border: 1px solid rgba(200, 162, 90, 0.28);
+  border-radius: 2px;
+  color: var(--hueso);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+  z-index: 8;
+  white-space: nowrap;
+}
+.chip.show { opacity: 1; }
+
+#chip-radio { left: 22px;  bottom: 20px; }
+#chip-cam   { right: 22px; bottom: 20px; }
+#hint       { left: 50%; top: 26px; transform: translateX(-50%); color: var(--ocre); }
+
+/* ---------- Panel de ayuda ---------- */
+.panel {
+  position: fixed;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 340px;
+  padding: 26px 34px;
+  background: rgba(8, 10, 16, 0.88);
+  border: 1px solid rgba(200, 162, 90, 0.35);
+  z-index: 20;
+  transition: opacity 0.3s;
+}
+.panel.hidden { opacity: 0; pointer-events: none; }
+.panel h2 {
+  font-size: 15px; font-weight: normal;
+  letter-spacing: 0.25em;
+  color: var(--ocre);
+  margin-bottom: 16px;
+}
+.panel table { border-collapse: collapse; }
+.panel td { padding: 4px 14px 4px 0; font-size: 13px; }
+.panel td:first-child { color: var(--faro); }
+.panel .foot { margin-top: 14px; font-size: 11px; opacity: 0.65; }
+
+/* ---------- Pantalla de arranque ---------- */
+#start {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(138, 59, 36, 0.20), transparent 60%),
+    linear-gradient(#05070e, #0d1526 55%, #1a2338);
+  z-index: 30;
+  transition: opacity 1.4s;
+}
+#start.off { opacity: 0; pointer-events: none; }
+
+#start-inner { text-align: center; max-width: 560px; padding: 20px; }
+
+#start h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 84px;
+  font-weight: normal;
+  letter-spacing: 0.22em;
+  color: var(--hueso);
+  text-shadow: 0 0 34px rgba(200, 162, 90, 0.25);
+}
+#start .sub {
+  margin-top: 6px;
+  font-size: 13px;
+  letter-spacing: 0.5em;
+  color: var(--ocre);
+}
+#start .flavor {
+  margin: 34px 0;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(216, 201, 163, 0.8);
+}
+#btn-start {
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0.3em;
+  padding: 13px 46px;
+  color: var(--faro);
+  background: transparent;
+  border: 1px solid rgba(255, 217, 138, 0.5);
+  cursor: pointer;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+#btn-start:hover {
+  background: rgba(255, 217, 138, 0.08);
+  box-shadow: 0 0 24px rgba(255, 217, 138, 0.15);
+}
+#start .keys {
+  margin-top: 40px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgba(216, 201, 163, 0.45);
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CUNETA — N-666 · prototipo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Lienzo 3D (lo crea main.js) -->
+
+<!-- Capas de postproceso barato: viñeta + grano de película -->
+<div id="vignette"></div>
+<div id="grain"></div>
+
+<!-- Bandas de cine (solo cámara cinematográfica) -->
+<div id="bar-top" class="cinebar"></div>
+<div id="bar-bottom" class="cinebar"></div>
+
+<!-- HUD mínimo -->
+<div id="chip-radio" class="chip"></div>
+<div id="chip-cam" class="chip"></div>
+<div id="hint" class="chip"></div>
+
+<!-- Ayuda (tecla H) -->
+<div id="help" class="panel hidden">
+  <h2>CUNETA · controles</h2>
+  <table>
+    <tr><td>W / ↑</td><td>acelerar</td></tr>
+    <tr><td>S / ↓</td><td>frenar · marcha atrás</td></tr>
+    <tr><td>A D / ← →</td><td>dirección</td></tr>
+    <tr><td>F</td><td>faros</td></tr>
+    <tr><td>X</td><td>limpiaparabrisas</td></tr>
+    <tr><td>R</td><td>cambiar emisora</td></tr>
+    <tr><td>M</td><td>radio on / off</td></tr>
+    <tr><td>C</td><td>cámara (interior · exterior · cine)</td></tr>
+    <tr><td>H</td><td>cerrar esta ayuda</td></tr>
+  </table>
+  <p class="foot">El ratón mueve ligeramente la mirada dentro del coche.</p>
+</div>
+
+<!-- Pantalla de arranque -->
+<div id="start">
+  <div id="start-inner">
+    <h1>CUNETA</h1>
+    <div class="sub">N-666 · LA HORA AZUL</div>
+    <p class="flavor">Teruel no responde por teléfono.<br>La radio, en cambio, no deja de hablar.</p>
+    <button id="btn-start">ARRANCAR</button>
+    <div class="keys">
+      W A S D conducir &nbsp;·&nbsp; F faros &nbsp;·&nbsp; R radio &nbsp;·&nbsp; X limpias &nbsp;·&nbsp; C cámara &nbsp;·&nbsp; H ayuda
+    </div>
+  </div>
+</div>
+
+<!-- Motor y módulos (scripts clásicos: funcionan abriendo el archivo con doble clic) -->
+<script src="lib/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/radio.js"></script>
+<script src="js/vehicle.js"></script>
+<script src="js/world.js"></script>
+<script src="js/cameras.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
